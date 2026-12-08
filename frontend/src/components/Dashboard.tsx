@@ -10,6 +10,7 @@ import
 } from "../services/api";
 
 import ProgressChart from "./ProgressChart";
+import AddWorkoutForm from "./AddWorkoutForm";
 
 function Dashboard() {
     const [statistics, setStatistics] = useState<Statistics | null>(null);
@@ -21,6 +22,8 @@ function Dashboard() {
     const [exerciseLoading, setExerciseLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [exerciseError, setExerciseError] = useState<string | null>(null);
+
+    const [refreshKey, setRefreshKey] = useState(0);
 
     // Loads general dashboard data
     useEffect(() => {
@@ -39,7 +42,10 @@ function Dashboard() {
 
                 if (exercisesData.length > 0) 
                     {
-                        setSelectedExerciseId(exercisesData[0].id);
+                        setSelectedExerciseId(current =>
+                            current !== null && exercisesData.some(exercise => exercise.id === current)
+                            ? current : exercisesData[0]?.id ?? null
+                        );
                     }
             }
             catch {
@@ -59,7 +65,7 @@ function Dashboard() {
             {
                 cancelled = true;
             };
-    }, []);
+    }, [refreshKey]);
 
     useEffect(() => 
         {
@@ -104,7 +110,7 @@ function Dashboard() {
                     {
                         cancelled = true;
                     };
-        }, [selectedExerciseId]);
+        }, [selectedExerciseId, refreshKey]);
 
     if (loading) {
         return <p>Loading dashboard...</p>
@@ -114,9 +120,21 @@ function Dashboard() {
         return <p>{error}</p>;
     }
 
+    if (!statistics) {
+        return <p>No statistics available.</p>;
+    }
+
     return (
         <div>
             <h1>Gym Tracker</h1>
+
+            <AddWorkoutForm
+                exercises={exercises}
+                onExerciseCreated={(newExercise) => {setExercises(current => [...current, newExercise]);
+                }}
+                onWorkoutCreated={() => {setRefreshKey(current => current + 1); 
+                }}
+            />
 
             {statistics && (
                 <div>

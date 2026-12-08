@@ -24,7 +24,7 @@ export interface PersonalRecord
     exerciseId: number;
     exerciseName: string;
     weight: number;
-    unit: "Kilograms" | "Pounds";
+    unit: WeightUnit;
     reps: number;
     estimatedOneRepMax: number;
 }
@@ -59,7 +59,7 @@ export interface ExerciseStatistics
     exerciseId: number;
     exerciseName: string;
     bestWeight: number;
-    bestWeightUnit: "Kilograms" | "Pounds";
+    bestWeightUnit: WeightUnit;
     bestWeightReps: number;
     bestEstimatedOneRepMax: number;
     totalVolume: number;
@@ -76,4 +76,64 @@ export async function getExerciseStatistics(exerciseId: number): Promise<Exercis
         }
     return response.json();
 
+}
+
+export type WeightUnit = "Kilograms" | "Pounds";
+
+export interface CreateExerciseRequest
+{
+    name: string;
+    muscleGroup: string;
+}
+
+export interface CreateWorkoutSetRequest
+{
+    exerciseId: number;
+    weight: number;
+    unit: WeightUnit;
+    reps: number;
+    rpe: number | null;
+}
+
+export interface CreateWorkoutRequest
+{
+    name: string;
+    date: string;
+    sets: CreateWorkoutSetRequest[];
+}
+
+export async function createExercise(exercise: CreateExerciseRequest): Promise<Exercise>
+{
+    const response = await fetch(`${API_URL}/exercises`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(exercise)
+    });
+
+    if (!response.ok)
+    {
+        const message = await response.text();
+        throw new Error(message || "Failed to create exercise");
+    }
+
+    return response.json();
+}
+
+export async function createWorkout(workout: CreateWorkoutRequest): Promise<void>
+{
+    const response = await fetch(`${API_URL}/workouts`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(workout)
+    });
+
+    if (!response.ok)
+    {
+        const message = await response.text();
+        throw new Error(message || "Failed to create workout");
+    }
 }
