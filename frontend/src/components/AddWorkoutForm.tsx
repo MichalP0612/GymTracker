@@ -235,7 +235,7 @@ function AddWorkoutForm({
                         <h4>Set {index + 1}</h4>
 
                         <div>
-                            <label htmlFor={'exercise-${set.id}'}>Exercise</label>
+                            <label htmlFor={`exercise-${set.id}`}>Exercise</label>
                             <select
                                 id={`exercise-${set.id}`}
                                 value={set.exerciseId}
@@ -261,7 +261,7 @@ function AddWorkoutForm({
                             <input
                                 id={`weight-${set.id}`}
                                 type="number"
-                                min="0.01"
+                                min="0"
                                 max="1000"
                                 step="0.01"
                                 value={set.weight}
@@ -281,7 +281,6 @@ function AddWorkoutForm({
                                 onChange={e => updateSet(set.id, {unit: e.target.value as WeightUnit})}
                                 required
                             >
-                                <option value="">Select a unit</option>
                                 <option value="Kilograms">Kilograms (kg)</option>
                                 <option value="Pounds">Pounds (lb)</option>
                             </select>
@@ -295,7 +294,7 @@ function AddWorkoutForm({
                                 id={`reps-${set.id}`}
                                 type="number"
                                 min="1"
-                                max="100"
+                                max="50"
                                 step="1"
                                 value={set.reps}
                                 onChange={e => updateSet(set.id, {reps: e.target.value})}

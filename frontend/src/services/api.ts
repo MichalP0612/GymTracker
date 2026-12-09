@@ -123,7 +123,7 @@ export async function createExercise(exercise: CreateExerciseRequest): Promise<E
 
 export async function createWorkout(workout: CreateWorkoutRequest): Promise<void>
 {
-    const response = await fetch(`${API_URL}/workouts`, {
+    const response = await fetch(`${API_URL}/workout`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

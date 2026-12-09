@@ -71,7 +71,6 @@ function Dashboard() {
         {
             if (selectedExerciseId === null) 
                 {
-                    setExerciseStatistics(null);
                     return;
                 }
 
@@ -136,43 +135,11 @@ function Dashboard() {
                 }}
             />
 
-            {statistics && (
                 <div>
                     <h2>Overview</h2>
                     <p>Total Workouts: {statistics.totalWorkouts}</p>
                     <p> Total Volume: {statistics.totalVolume} kg</p>
-
-                    <h2>Personal Records</h2>
-                    {exerciseStatistics && (
-                        <>
-                            <h3>{exerciseStatistics.exerciseName}</h3>
-
-                            {exerciseStatistics.progress.length > 0 ? (
-                                <>
-                                    <p>
-                                        Best set: {exerciseStatistics.bestWeight}
-                                        {" "}
-                                        {exerciseStatistics.bestWeightUnit}
-                                        {" x "}
-                                        {exerciseStatistics.bestWeightReps}
-                                    </p>
-
-                                    <p>
-                                        Estimated 1RM:{" "}
-                                        {exerciseStatistics.bestEstimatedOneRepMax.toFixed(2)} kg
-                                    </p>
-
-                                    <p>
-                                        Total Volume: {exerciseStatistics.totalVolume.toFixed(2)} kg
-                                    </p>
-                                </>
-                            ) : (
-                                <p>No personal records recorded yet.</p>
-                            )}
-                        </>
-                    )}
                 </div>
-            )}
 
             <h2>Personal Records</h2>
             {statistics.personalRecords.length > 0 ? ( 
