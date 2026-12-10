@@ -137,3 +137,34 @@ export async function createWorkout(workout: CreateWorkoutRequest): Promise<void
         throw new Error(message || "Failed to create workout");
     }
 }
+
+export interface WorkoutSetResponse 
+{
+    id: number;
+    exerciseId: number;
+    exerciseName: string;
+    weight: number;
+    unit: WeightUnit;
+    reps: number;
+    rpe: number | null;
+}
+
+export interface WorkoutResponse  
+{
+    id: number;
+    name: string;
+    date: string;
+    sets: WorkoutSetResponse[];
+}
+
+export async function getWorkouts(): Promise<WorkoutResponse[]> 
+{
+    const response = await fetch(`${API_URL}/workout`);
+
+    if (!response.ok)
+    {
+        throw new Error("Failed to fetch workouts");
+    }
+    
+    return response.json();
+}

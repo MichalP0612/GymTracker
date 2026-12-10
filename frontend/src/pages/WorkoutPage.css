@@ -1,0 +1,217 @@
+.workouts-page {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+}
+
+.workouts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.workouts-header .page-heading {
+    margin-bottom: 0;
+}
+
+.workout-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.workout-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+/* Workout cards */
+
+.workout-card {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.workout-card-toggle {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    background: transparent;
+    border: none;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.workout-card-toggle:hover {
+    background: var(--surface-hover);
+}
+
+.workout-card-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #26301f;
+    color: var(--accent);
+    border-radius: 10px;
+}
+
+.workout-card-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.workout-card-main h2 {
+    font-size: 16px;
+    margin: 0 0 9px;
+}
+
+.workout-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.workout-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.workout-expand-icon {
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+}
+
+/* Expanded workout details */
+
+.workout-details {
+    padding: 0 20px 18px;
+    border-top: 1px solid var(--border);
+}
+
+.workout-details-heading,
+.workout-set-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) 1fr 0.6fr 0.6fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.workout-details-heading {
+    padding: 16px 0 10px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.workout-set-row {
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12px;
+}
+
+.workout-set-exercise {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.workout-set-exercise strong {
+    font-size: 12px;
+}
+
+.set-number {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #26301f;
+    color: var(--accent);
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.workout-set-weight {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* Empty state */
+
+.workouts-empty-state {
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    text-align: center;
+    padding: 30px;
+}
+
+.workouts-empty-state > svg {
+    color: var(--accent);
+}
+
+.workouts-empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .workouts-header {
+        flex-direction: column;
+    }
+
+    .workout-card-toggle {
+        padding: 15px;
+    }
+
+    .workout-details-heading,
+    .workout-set-row {
+        grid-template-columns: minmax(0, 1.5fr) 0.8fr 0.4fr 0.4fr;
+        gap: 7px;
+    }
+
+    .workout-meta {
+        gap: 9px;
+    }
+}
