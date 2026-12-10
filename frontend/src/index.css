@@ -18,9 +18,9 @@
     --text: #f1f3ef;
     --muted: #929c91;
     --accent: #dfaf13;
-    --accent-soft: var(--accent-soft);
-    --accent-foreground: var(--accent-foreground);
-    --control-background: var(--control-background);
+    --accent-soft: #2b2a17;
+    --accent-foreground: #111512;
+    --control-background: #1f2520;
 }
 
 /* Light theme */
@@ -168,7 +168,7 @@ select {
 }
 
 .sidebar-footer {
-    margin-top: 0;
+  display: flex; flex-direction: column; gap: 4px; font-size: 10px; color: var(--muted); 
 }
 
 .sidebar-bottom {

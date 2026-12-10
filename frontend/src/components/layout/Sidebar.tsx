@@ -36,7 +36,7 @@ function Sidebar({ theme, onToggleTheme }: SidebarProps)
         },
         {
             name: "Personal Records",
-            path: "/personal-records",
+            path: "/personal-record",
             icon: Trophy
         },
         {

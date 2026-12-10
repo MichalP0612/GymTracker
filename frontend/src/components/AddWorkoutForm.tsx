@@ -358,7 +358,7 @@ function AddWorkoutForm({
                                 value={newMuscleGroup}
                                 onChange={e => setNewMuscleGroup(e.target.value)}
                                 placeholder="Enter muscle group e.g. Chest"
-                                maxLength={100}
+                                maxLength={50}
                                 required
                             />
                         </div>

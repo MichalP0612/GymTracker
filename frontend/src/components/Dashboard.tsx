@@ -32,8 +32,6 @@ function Dashboard() {
     const [error, setError] = useState<string | null>(null);
     const [exerciseError, setExerciseError] = useState<string | null>(null);
 
-    const selectedExercise  = exercises.find(exercise => exercise.id === selectedExerciseId);
-
     // Loads general dashboard data
     useEffect(() => {
         let cancelled = false;

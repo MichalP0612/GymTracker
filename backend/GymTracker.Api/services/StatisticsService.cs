@@ -44,7 +44,10 @@ public class StatisticsService : IStatisticsService
                 Unit = bestSetResult.Set.Unit,
                 EstimatedOneRepMax = Math.Round(estimatedOneRepMax, 2)
             };
-        }).ToList();
+        })
+        .OrderByDescending(r => r.EstimatedOneRepMax)
+        .ThenBy(r => r.ExerciseName)
+        .ToList();
 
         return new StatisticsResponseDto
         {

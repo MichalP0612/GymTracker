@@ -49,7 +49,7 @@ function WorkoutsPage() {
                 }
             } catch {
                 if (!cancelled) {
-                    setLoading(false);
+                    setError("Failed to load workouts");
                 }
             } finally {
                 if (!cancelled) {
@@ -193,7 +193,7 @@ function WorkoutsPage() {
 
 
                                                 <div className="workout-set-exercise">
-                                                    <span className="set-numer">{index + 1}</span>
+                                                    <span className="set-number">{index + 1}</span>
                                                     <strong>{set.exerciseName}</strong>
                                                 </div>
 
