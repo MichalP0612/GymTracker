@@ -1,5 +1,7 @@
 using GymTracker.Api.Data;
 using GymTracker.Api.DTOs;
+using GymTracker.Api.enums;
+using GymTracker.Api.model;
 using Microsoft.EntityFrameworkCore;
 
 namespace GymTracker.Api.Services;
@@ -22,38 +24,49 @@ public class StatisticsService : IStatisticsService
         // Count workouts
         var totalWorkouts = await _context.Workouts.CountAsync();
 
-        var sets = await _context.WorkoutSets.Include(s => s.Exercise).ToListAsync();
-
         // Calculate training volume
-        var totalVolume = Math.Round(sets.Sum(s => _weightConverterService.ToKilos(s.Weight, s.Unit) * s.Reps), 2);
+        var totalVolume = await _context.WorkoutSets
+            .AsNoTracking()
+            .SumAsync(s => (s.Unit == WeightUnit.Pounds ? s.Weight * 0.45359237m : s.Weight) * s.Reps);
 
-        var personalRecords = sets.GroupBy(s => s.ExerciseID).Select(group =>
-        {
-            var bestSetResult = group
-            .Select(s => new{Set = s, WeightInKg = _weightConverterService.ToKilos(s.Weight, s.Unit)})
-            .OrderByDescending(x => EstimatedOneRepMax(x.WeightInKg, x.Set.Reps)).First();
+        var personalRecords = await _context.WorkoutSets
+            .AsNoTracking()
+            .GroupBy(s => s.ExerciseID)
+            .Select(group => group
+                .Select(s => new
+                {
+                    s.ID,
+                    s.ExerciseID,
+                    ExerciseName = s.Exercise!.Name,
+                    s.Weight,
+                    s.Unit,
+                    s.Reps,
 
-            var estimatedOneRepMax = EstimatedOneRepMax(bestSetResult.WeightInKg, bestSetResult.Set.Reps);
+                    WeightInKg = s.Unit == WeightUnit.Pounds ? s.Weight * 0.45359237m : s.Weight
+                })
+                .OrderByDescending(s => s.Reps <= 1 ? s.WeightInKg : s.WeightInKg * (1M + s.Reps / 30m))
+                .ThenByDescending(s => s.ID)
+                .Select(s => new PersonalRecordDto
+                {
+                    ExerciseId = s.ExerciseID,
+                    ExerciseName = s.ExerciseName,
+                    Weight = s.Weight,
+                    Unit = s.Unit,
+                    Reps = s.Reps,
 
-            return new PersonalRecordDto
-            {
-                ExerciseId = bestSetResult.Set.ExerciseID,
-                ExerciseName = bestSetResult.Set.Exercise!.Name,
-                Weight = bestSetResult.Set.Weight,
-                Reps = bestSetResult.Set.Reps,
-                Unit = bestSetResult.Set.Unit,
-                EstimatedOneRepMax = Math.Round(estimatedOneRepMax, 2)
-            };
-        })
-        .OrderByDescending(r => r.EstimatedOneRepMax)
-        .ThenBy(r => r.ExerciseName)
-        .ToList();
+                    EstimatedOneRepMax = Math.Round(s.Reps <= 1 ? s.WeightInKg : s.WeightInKg * (1M + s.Reps / 30m), 2)
+                })
+                .First())
+            .ToListAsync();
 
         return new StatisticsResponseDto
         {
             TotalWorkouts = totalWorkouts,
-            TotalVolume = totalVolume,
+            TotalVolume = Math.Round(totalVolume, 2),
             PersonalRecords = personalRecords
+                .OrderByDescending(r => r.EstimatedOneRepMax)
+                .ThenBy(r => r.ExerciseName)
+                .ToList()
         };
     }
 

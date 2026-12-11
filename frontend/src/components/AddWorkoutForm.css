@@ -1,0 +1,454 @@
+/* Exercise-based workout form */
+
+.add-workout-container {
+    width: 100%;
+}
+
+.add-workout-container > h2 {
+    margin-bottom: 22px;
+    font-size: 21px;
+}
+
+.exercise-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.exercise-section-heading h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.exercise-section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.exercise-count {
+    color: var(--accent);
+    font-size: 11px;
+}
+
+/* Exercise cards */
+
+.exercise-group-card {
+    padding: 22px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.exercise-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.exercise-group-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.exercise-number {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    background: var(--accent-soft, #26301f);
+    color: var(--accent);
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.exercise-group-title h4 {
+    margin: 0 0 5px;
+    font-size: 15px;
+}
+
+.exercise-group-title span:not(.exercise-number) {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.exercise-selector {
+    max-width: 440px;
+}
+
+/* Set table */
+
+.exercise-set-list {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.exercise-set-heading,
+.exercise-set-row {
+    display: grid;
+    grid-template-columns:
+        45px
+        minmax(95px, 1fr)
+        minmax(85px, 0.8fr)
+        minmax(75px, 0.7fr)
+        minmax(90px, 0.8fr)
+        32px;
+
+    gap: 12px;
+    align-items: center;
+    min-width: 550px;
+}
+
+.exercise-set-heading {
+    padding: 0 0 12px;
+
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.exercise-set-row {
+    padding: 11px 0;
+    border-top: 1px solid var(--border);
+}
+
+.exercise-set-row .form-control {
+    height: 39px;
+    padding: 0 9px;
+    font-size: 12px;
+}
+
+.set-index {
+    width: 27px;
+    height: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--accent-soft, #26301f);
+    color: var(--accent);
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Remove buttons */
+
+.remove-exercise-button,
+.remove-set-button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: #e68b8b;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.remove-exercise-button {
+    padding: 8px 11px;
+    font-size: 11px;
+}
+
+.remove-set-button {
+    height: 30px;
+    width: 30px;
+    font-size: 19px;
+}
+
+.remove-exercise-button:hover,
+.remove-set-button:hover {
+    background: rgba(220, 80, 80, 0.1);
+}
+
+.remove-exercise-button:disabled,
+.remove-set-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Add buttons */
+
+.add-exercise-button {
+    width: 100%;
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    color: var(--accent);
+    background: transparent;
+
+    border: 1px dashed var(--border);
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-exercise-button:hover:not(:disabled),
+.add-set-button:hover:not(:disabled) {
+    background: var(--surface-hover);
+}
+
+.add-exercise-button span,
+.add-set-button span {
+    font-size: 19px;
+}
+
+/* New exercise form */
+
+.new-exercise-panel {
+    padding: 18px;
+
+    background: var(--background);
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.new-exercise-panel h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.new-exercise-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.new-exercise-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.save-exercise-button,
+.cancel-button {
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.save-exercise-button {
+    background: var(--accent);
+    color: var(--accent-foreground, #10170a);
+    border: none;
+}
+
+.cancel-button {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+/* Feedback */
+
+.error-message {
+    color: #e68b8b;
+    font-size: 12px;
+}
+
+.success-message {
+    color: var(--accent);
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+    .workout-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exercise-group-card {
+        padding: 16px;
+    }
+
+    .new-exercise-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .exercise-group-header {
+        align-items: flex-start;
+    }
+
+    .remove-exercise-button {
+        font-size: 10px;
+        padding: 7px;
+    }
+}
+
+/* Ensure all workout form controls are styled */
+
+.workout-form input,
+.workout-form select {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 0 12px;
+
+    background-color: var(--control-background, var(--surface));
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+}
+
+.workout-form input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.workout-form input:focus,
+.workout-form select:focus {
+    border-color: var(--accent);
+}
+
+.workout-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Workout details */
+
+.workout-details-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+
+    padding: 22px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.workout-details-grid > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.workout-details-grid input {
+    width: 100%;
+}
+
+/* Individual set controls */
+
+.exercise-set-row input,
+.exercise-set-row select {
+    height: 42px;
+    padding: 0 10px;
+    background-color: var(--control-background, var(--surface));
+    color: var(--text);
+}
+
+/* Add set button */
+
+.exercise-group-card > .add-set-button {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: transparent;
+    color: var(--accent);
+
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.exercise-group-card > .add-set-button:hover {
+    background: var(--surface-hover);
+}
+
+/* Save workout button */
+
+.workout-form > button[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+
+    background: var(--accent);
+    color: var(--accent-foreground, #10170a);
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.workout-form > button[type="submit"]:hover:not(:disabled) {
+    opacity: 0.85;
+}
+
+.workout-form > button[type="submit"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Date input */
+
+.workout-form input[type="date"] {
+    color-scheme: dark;
+}
+
+.app-shell[data-theme="light"] .workout-form input[type="date"] {
+    color-scheme: light;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .workout-details-grid {
+        grid-template-columns: 1fr;
+    }
+}
